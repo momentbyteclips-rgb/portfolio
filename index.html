@@ -3,119 +3,371 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tyrese Terry Denge — Software Developer &amp; Independent Security Researcher</title>
-<meta name="description" content="Tyrese Terry Denge (@boogie.ty) — Kenyan software developer, independent researcher and technology enthusiast. AI systems, cybersecurity, software engineering, automation.">
+<title>boogie_ty — Tyrese Terry Denge · Software Developer &amp; Security Researcher</title>
+<meta name="description" content="Tyrese Terry Denge (@boogie_ty) — Kenyan software developer and independent security researcher. Builder of Winnmatt POS (41k+ lines, Tauri/Rust), recon pipelines, and AI-systems testing. Registered on Bugcrowd, HackerOne, Intigriti, YesWeHack, Immunefi.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0E11'/><text x='16' y='22' font-family='monospace' font-size='15' fill='%234ADE80' text-anchor='middle'>&gt;_</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0a0e14; --panel:#111722; --line:#1e293b; --text:#e2e8f0; --muted:#8b98ad;
-  --accent:#34d399; --accent2:#38bdf8; --mono:'JetBrains Mono',monospace;
+  --bg:#0B0E11; --bg2:#0F1318; --panel:#11161C; --line:#1D2530; --line2:#2A3542;
+  --text:#E8ECF1; --muted:#9AA4B2; --dim:#8391A1;
+  --phos:#4ADE80; --amber:#F5B84B; --blue:#5BB8FF;
+  --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Bricolage Grotesque',system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;background:
-  radial-gradient(600px 400px at 85% -10%,rgba(56,189,248,.08),transparent),
-  radial-gradient(600px 400px at 0% 100%,rgba(52,211,153,.06),transparent);pointer-events:none}
-.wrap{max-width:920px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:10;background:rgba(10,14,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.brand{font-family:var(--mono);font-weight:600;color:var(--text);text-decoration:none}
-.brand span{color:var(--accent)}
-nav .links{display:flex;gap:22px}
-nav a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:color .15s}
-nav a:hover{color:var(--text)}
-header{padding:96px 0 64px}
-.kicker{font-family:var(--mono);color:var(--accent);font-size:.85rem;letter-spacing:.05em;margin-bottom:14px}
-h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
-h1 .dim{color:var(--muted)}
-.lede{margin-top:20px;max-width:640px;color:var(--muted);font-size:1.05rem}
-.cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:600;font-size:.92rem;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.primary{background:var(--accent);color:#06251a;box-shadow:0 0 0 1px rgba(52,211,153,.3),0 8px 24px rgba(52,211,153,.15)}
-.btn.ghost{color:var(--text);border:1px solid var(--line);background:var(--panel)}
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font-size:1.35rem;font-weight:700;letter-spacing:-.01em;margin-bottom:24px}
-h2::before{content:"# ";color:var(--accent);font-family:var(--mono)}
-.about p{color:var(--muted);max-width:680px}
-.about p+p{margin-top:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;transition:border-color .15s}
-.card:hover{border-color:var(--accent2)}
-.card h3{font-size:.98rem;margin-bottom:8px}
-.card p{color:var(--muted);font-size:.88rem}
-.card .icon{font-size:1.3rem;margin-bottom:10px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.tag{font-family:var(--mono);font-size:.78rem;color:var(--accent);background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);border-radius:6px;padding:5px 12px}
-.contact p{color:var(--muted);max-width:620px}
-.links{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap}
-.links a{color:var(--accent2);text-decoration:none;font-family:var(--mono);font-size:.9rem}
-.links a:hover{text-decoration:underline}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-footer .mono{font-family:var(--mono);color:var(--muted)}
-@media(max-width:600px){nav .links{display:none}}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(74,222,128,.25)}
+a{color:inherit;text-decoration:none}
+
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;background:rgba(11,14,17,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--mono);font-size:.92rem;font-weight:700;color:var(--text)}
+.brand b{color:var(--phos);font-weight:700}
+nav{display:flex;gap:26px}
+nav a{font-family:var(--mono);font-size:.8rem;color:var(--muted);letter-spacing:.02em;transition:color .15s}
+nav a:hover{color:var(--phos)}
+@media(max-width:720px){nav{display:none}}
+
+/* ---------- terminal hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 24px 40px;
+  background:
+    radial-gradient(900px 500px at 70% -10%, rgba(74,222,128,.06), transparent 60%),
+    radial-gradient(700px 500px at 0% 110%, rgba(91,184,255,.05), transparent 60%),
+    var(--bg)}
+.termwrap{max-width:960px;width:100%;margin:0 auto}
+.term{background:var(--panel);border:2px solid var(--line2);border-radius:12px;overflow:hidden;position:relative;
+  box-shadow:0 10px 18px -8px rgba(0,0,0,.5)}
+.termbar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:#0C1014;border-bottom:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot.r{background:#FF5F57}.dot.y{background:#FEBC2E}.dot.g{background:#28C840}
+.termtitle{margin-left:10px;font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+.termscan{margin-left:auto;font-family:var(--mono);font-size:.8rem;color:var(--phos);opacity:.85}
+.termscan::before{content:"● ";animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.termbody{padding:18px 20px 22px;font-family:var(--mono);font-size:.86rem;line-height:1.7;min-height:380px;max-height:62vh;overflow-y:auto;cursor:text}
+.termbody .ln{white-space:pre-wrap;word-break:break-word}
+.t-dim{color:var(--dim)} .t-mut{color:var(--muted)} .t-pho{color:var(--phos)} .t-amb{color:var(--amber)} .t-blu{color:var(--blue)} .t-txt{color:var(--text)}
+.t-bold{font-weight:700}
+.cursor{display:inline-block;width:8px;height:1.05em;background:var(--phos);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hint{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hint span{font-family:var(--mono);font-size:.8rem;color:var(--dim);margin-right:2px}
+.chip{font-family:var(--mono);font-size:.8rem;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;transition:all .15s}
+.chip:hover{color:var(--phos);border-color:rgba(74,222,128,.4)}
+.scrollcue{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.8rem;color:var(--dim);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+.hero{position:relative}
+
+/* ---------- sections ---------- */
+section{padding:90px 24px;border-top:1px solid var(--line)}
+.wrap{max-width:960px;margin:0 auto}
+.klabel{font-family:var(--mono);font-size:.8rem;color:var(--phos);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.klabel::after{content:"";height:1px;flex:1;background:var(--line)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+.lede{color:var(--muted);max-width:640px;font-size:1rem;margin-bottom:36px}
+
+/* projects */
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin-bottom:18px;transition:border-color .2s, transform .2s}
+.proj:hover{border-color:var(--line2);transform:translateY(-2px)}
+.proj .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.proj h3{font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
+.proj .role{font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+.proj p{color:var(--muted);font-size:.92rem;margin:8px 0 14px;max-width:680px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.stat{font-family:var(--mono);font-size:.8rem;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:6px 11px}
+.stat b{color:var(--phos);font-weight:700}
+.linkrow{display:flex;gap:16px;flex-wrap:wrap}
+.linkrow a{font-family:var(--mono);font-size:.8rem;color:var(--blue);border-bottom:1px solid transparent}
+.linkrow a:hover{border-bottom-color:var(--blue)}
+.linkrow .soon{font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+
+/* ops */
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.ops{grid-template-columns:1fr}}
+.op{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.op h3{font-size:1.02rem;font-weight:600;margin-bottom:10px}
+.op p{color:var(--muted);font-size:.9rem}
+.op ul{margin:10px 0 0 16px;color:var(--muted);font-size:.9rem}
+.op li{margin-bottom:5px}
+.op .ptag{font-family:var(--mono);font-size:.8rem;color:var(--phos);letter-spacing:.08em;display:block;margin-bottom:8px}
+
+/* stack */
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tags .tag{font-family:var(--mono);font-size:.78rem;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:7px 12px;transition:all .15s}
+.tags .tag:hover{border-color:rgba(74,222,128,.35);color:var(--phos)}
+.taggroup{margin-bottom:22px}
+.taggroup h4{font-family:var(--mono);font-size:.72rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+
+/* contact */
+.contactrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
+.clink{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:all .2s}
+.clink:hover{border-color:rgba(74,222,128,.4);transform:translateY(-2px)}
+.clink .ico{font-family:var(--mono);color:var(--phos);font-size:.85rem}
+.clink .lbl{font-size:.85rem;color:var(--muted)}
+.clink .val{font-family:var(--mono);font-size:.85rem;color:var(--text)}
+
+footer{border-top:1px solid var(--line);padding:26px 24px;font-family:var(--mono);font-size:.8rem;color:var(--dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%}
 </style>
 </head>
 <body>
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#">boogie<span>.ty</span></a>
-    <div class="links">
-      <a href="#about">About</a>
-      <a href="#focus">Focus</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
 
-<header class="wrap">
-  <p class="kicker">$ whoami</p>
-  <h1>Tyrese Terry Denge<span class="dim"> — </span>software developer &amp; independent researcher</h1>
-  <p class="lede">Kenyan software developer and technology enthusiast with a background in Computer Science. I build and investigate real-world software systems — identifying vulnerabilities, understanding system behaviour, and improving security, reliability and performance.</p>
-  <div class="cta">
-    <a class="btn primary" href="https://github.com/tyresecashy">GitHub → tyresecashy</a>
-    <a class="btn ghost" href="#contact">Get in touch</a>
-  </div>
+<header>
+  <a class="brand" href="#top">boogie<b>_ty</b></a>
+  <nav>
+    <a href="#projects">projects</a>
+    <a href="#operations">operations</a>
+    <a href="#stack">stack</a>
+    <a href="#contact">contact</a>
+  </nav>
 </header>
 
-<section id="about" class="wrap about">
-  <h2>about</h2>
-  <p>I'm Tyrese Terry Denge (@boogie.ty), a Kenyan software developer, independent researcher, and technology enthusiast with a background in Computer Science.</p>
-  <p>My interests span AI systems, cybersecurity, software engineering, automation, and emerging technologies. I'm particularly interested in responsible security research, AI safety, and contributing meaningful findings to technology communities — understanding how systems behave under stress, where they fail, and how to make them better.</p>
-  <div class="tags">
-    <span class="tag">cybersecurity</span><span class="tag">AI systems</span><span class="tag">AI safety</span>
-    <span class="tag">software engineering</span><span class="tag">automation</span><span class="tag">responsible disclosure</span>
+<!-- ================= TERMINAL HERO ================= -->
+<div class="hero" id="top">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Tyrese Terry Denge: software developer and independent security researcher</h1>
+  <div class="termwrap">
+    <div class="term">
+      <div class="termbar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="termtitle">boogie_ty@research:~</span>
+        <span class="termscan">ONLINE</span>
+      </div>
+      <div class="termbody" id="term" aria-live="polite"></div>
+    </div>
+    <div class="hint">
+      <span>try:</span>
+      <button class="chip" onclick="runCmd('whoami')">whoami</button>
+      <button class="chip" onclick="runCmd('projects')">projects</button>
+      <button class="chip" onclick="runCmd('winnmatt')">winnmatt</button>
+      <button class="chip" onclick="runCmd('skills')">skills</button>
+      <button class="chip" onclick="runCmd('contact')">contact</button>
+    </div>
   </div>
-</section>
+  <a class="scrollcue" href="#projects">↓ scroll for the evidence</a>
+</div>
 
-<section id="focus" class="wrap">
-  <h2>focus areas</h2>
-  <div class="grid">
-    <div class="card"><div class="icon">🛡️</div><h3>Security Research</h3><p>Identifying and responsibly reporting vulnerabilities in real-world software — web applications, APIs, and the systems around them.</p></div>
-    <div class="card"><div class="icon">🤖</div><h3>AI Systems &amp; Safety</h3><p>Building with LLMs and agentic systems, and studying how they fail: injection, misuse, and the boundaries of reliability.</p></div>
-    <div class="card"><div class="icon">⚙️</div><h3>Software Engineering</h3><p>Designing and building reliable software — automation pipelines, tooling, and systems that hold up in production.</p></div>
-    <div class="card"><div class="icon">🔎</div><h3>System Behaviour</h3><p>Understanding what systems do under load, at edge cases, and in failure — then making them secure, reliable, and fast.</p></div>
-  </div>
-</section>
-
-<section id="contact" class="wrap contact">
-  <h2>contact</h2>
-  <p>Open to security research collaborations, bug bounty programs, software engineering work, and technology community contributions.</p>
-  <div class="links">
-    <a href="mailto:tyreseterry123@gmail.com">tyreseterry123@gmail.com</a>
-    <a href="https://github.com/tyresecashy">github.com/tyresecashy</a>
-  </div>
-</section>
-
-<footer>
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
   <div class="wrap">
-    <span>© 2026 Tyrese Terry Denge</span>
-    <span class="mono">Nairobi, Kenya · UTC+3</span>
+    <div class="klabel">verified work</div>
+    <h2>Projects</h2>
+    <p class="lede">Everything below runs or has run on real machines. Numbers are counted from the source trees, not claimed.</p>
+
+    <div class="proj">
+      <div class="head">
+        <h3>Winnmatt POS</h3>
+        <span class="role">builder &amp; maintainer · offline-first desktop POS · v1.2.x shipping</span>
+      </div>
+      <p>A complete offline point-of-sale system for Windows: product catalogue, inventory, sales processing, receipts, staff accounts and full offline operation. The hardest problems were the quiet ones — durable local persistence, transaction integrity under power loss, inventory accuracy across concurrent sessions, and startup performance on low-end shop hardware.</p>
+      <div class="stats">
+        <span class="stat"><b>41,501</b> lines of code</span>
+        <span class="stat"><b>133</b> source files</span>
+        <span class="stat"><b>Tauri 2</b> · Rust backend</span>
+        <span class="stat"><b>React 19</b> + TypeScript</span>
+        <span class="stat"><b>Vitest</b> tested</span>
+        <span class="stat"><b>13+</b> versioned releases</span>
+      </div>
+      <div class="linkrow">
+        <a href="https://github.com/tyresecashy" target="_blank" rel="noopener">github →</a>
+        <span class="soon">case study in progress</span>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="head">
+        <h3>Earth OS</h3>
+        <span class="role">architect · monorepo · platform + engine + governance</span>
+      </div>
+      <p>A consolidated monorepo unifying the Earth OS family: a Next.js platform, a Vite + Express engine service, and a governance repository holding contracts, evidence, tests and tooling. The interesting part is treating project governance as a first-class engineering artifact.</p>
+      <div class="linkrow">
+        <a href="https://github.com/tyresecashy" target="_blank" rel="noopener">github →</a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="head">
+        <h3>Python Thinking AI</h3>
+        <span class="role">designer &amp; builder · cognitive workstation</span>
+      </div>
+      <p>An integrated workstation pairing a deterministic Python cognitive engine — tasks, symbolic reasoning, planning, persistent memory, controlled execution and independent verification — with a React frontend that talks to it exclusively over a typed local <span style="font-family:var(--mono);color:var(--blue)">/api/v1</span> HTTP API. The frontend never owns cognitive state.</p>
+      <div class="linkrow">
+        <a href="https://github.com/tyresecashy" target="_blank" rel="noopener">github →</a>
+      </div>
+    </div>
   </div>
-</footer>
+</section>
+
+<!-- ================= OPERATIONS ================= -->
+<section id="operations">
+  <div class="wrap">
+    <div class="klabel">current practice</div>
+    <h2>Operations</h2>
+    <p class="lede">Two active practices: building systems, and breaking (authorized) ones.</p>
+    <div class="ops">
+      <div class="op">
+        <span class="ptag">// SECURITY RESEARCH</span>
+        <h3>Independent vulnerability research</h3>
+        <ul>
+          <li>Registered researcher on <b style="color:var(--text)">Bugcrowd, HackerOne, Intigriti, YesWeHack, Immunefi</b> — handle <span style="font-family:var(--mono)">boogie_ty</span></li>
+          <li>Recon-first pipeline: passive subdomain intelligence, DNS/certificate verification, live-host triage — all scope-gated to published program rules</li>
+          <li>Focus: API security, web logic and access control, and AI/LLM application security (prompt injection, agent misuse)</li>
+          <li>Methodology training across OWASP-mapped vuln classes, finding validation gates and evidence hygiene</li>
+        </ul>
+      </div>
+      <div class="op">
+        <span class="ptag">// ENGINEERING</span>
+        <h3>Head of Technology — Makutano Computers</h3>
+        <ul>
+          <li>Own technology systems and websites end to end</li>
+          <li>Ship offline-capable desktop tooling for real shop environments</li>
+          <li>Automation-first: scripting routine operations instead of repeating them</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section id="stack">
+  <div class="wrap">
+    <div class="klabel">tools of the trade</div>
+    <h2>Stack</h2>
+    <p class="lede">Used, not collected. Each line maps to something above that actually runs.</p>
+    <div class="taggroup">
+      <h3 style="font-family:var(--mono);font-size:.8rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;font-weight:500">Build</h3>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">JavaScript / TypeScript</span><span class="tag">Rust (Tauri)</span>
+        <span class="tag">React 19</span><span class="tag">Node / Vite</span><span class="tag">SQL / embedded DB</span>
+        <span class="tag">Git</span><span class="tag">Vitest / automated tests</span>
+      </div>
+    </div>
+    <div class="taggroup">
+      <h3 style="font-family:var(--mono);font-size:.8rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;font-weight:500">Research</h3>
+      <div class="tags">
+        <span class="tag">Caido proxy</span><span class="tag">ProjectDiscovery suite</span><span class="tag">subfinder</span>
+        <span class="tag">dnsx / httpx</span><span class="tag">crt.sh &amp; cert analysis</span><span class="tag">JS bundle analysis</span>
+        <span class="tag">OWASP Top 10 methodology</span><span class="tag">LLM prompt-injection testing</span>
+      </div>
+    </div>
+    <div class="taggroup">
+      <h3 style="font-family:var(--mono);font-size:.8rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;font-weight:500">Systems</h3>
+      <div class="tags">
+        <span class="tag">Windows internals &amp; packaging</span><span class="tag">Linux (active learning)</span>
+        <span class="tag">offline-first architecture</span><span class="tag">local-first data integrity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="klabel">open channel</div>
+    <h2>Contact</h2>
+    <p class="lede">Security reports through the platforms above. Everything else, direct.</p>
+    <div class="contactrow">
+      <a class="clink" href="mailto:tyreseterry123@gmail.com"><span class="ico">&gt;_</span><span><span class="lbl">email</span><br><span class="val">tyreseterry123@gmail.com</span></span></a>
+      <a class="clink" href="https://github.com/tyresecashy" target="_blank" rel="noopener"><span class="ico">&gt;_</span><span><span class="lbl">code</span><br><span class="val">github.com/tyresecashy</span></span></a>
+      <a class="clink" href="https://bugcrowd.com/h/boogie_ty" target="_blank" rel="noopener"><span class="ico">&gt;_</span><span><span class="lbl">research</span><br><span class="val">boogie_ty · 5 platforms</span></span></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span>© 2026 Tyrese Terry Denge</span>
+  <span>Nairobi, Kenya · UTC+3 · built by hand</span>
+</div></footer>
+
+<script>
+/* ---------------- interactive terminal ---------------- */
+const term = document.getElementById('term');
+const SCROLL_CUE = 'scroll ↓ for the evidence';
+function line(html, cls){ const d=document.createElement('div'); d.className='ln '+(cls||'t-mut'); d.innerHTML=html; term.appendChild(d); term.scrollTop=term.scrollHeight; return d; }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+const CMD = {
+  help: () => {
+    line('<span class="t-pho">available commands</span>','t-txt');
+    [['whoami','identity'],['projects','verified work'],['winnmatt','flagship deep-dive'],['skills','honest stack'],
+     ['platforms','where I research'],['contact','reach me'],['scan','recon demo (simulated)'],['clear','wipe']].forEach(([c,d])=>
+      line('  <span class="t-pho">'+c.padEnd(10)+'</span><span class="t-dim">'+d+'</span>','t-txt'));
+  },
+  whoami: () => {
+    line('Tyrese Terry Denge <span class="t-dim">(@boogie_ty)</span>','t-txt');
+    line('software developer + independent security researcher','t-mut');
+    line('Nairobi, Kenya · UTC+3 · building offline-first systems, testing authorized ones','t-dim');
+  },
+  projects: () => {
+    line('<span class="t-pho">verified projects</span>','t-txt');
+    line('  <span class="t-blu">winnmatt-pos</span>   offline POS · 41,501 lines · Tauri2/Rust + React19','t-txt');
+    line('  <span class="t-blu">earth-os</span>       monorepo · Next.js platform + Vite/Express engine','t-txt');
+    line('  <span class="t-blu">python-thinking-ai</span> deterministic cognitive engine + typed local API','t-txt');
+    line('<span class="t-dim">tip: type "winnmatt" for the deep-dive</span>','t-dim');
+  },
+  winnmatt: () => {
+    line('<span class="t-pho">winnmatt-pos</span> — offline Windows point-of-sale, shipping v1.2.x','t-txt');
+    line('  catalogue · inventory · sales · receipts · staff · full offline operation','t-mut');
+    line('  <span class="t-amb">hard problems:</span> durable local persistence, transaction integrity under','t-mut');
+    line('  power loss, inventory accuracy across sessions, startup performance','t-mut');
+    line('  stack: <span class="t-blu">Tauri 2 (Rust)</span> + <span class="t-blu">React 19</span> + TypeScript · Vitest tested','t-txt');
+    line('  <span class="t-dim">41,501 lines across 133 files · 13+ versioned releases (counted, not claimed)</span>','t-dim');
+  },
+  skills: () => {
+    line('<span class="t-pho">build</span>   Python · TS/JS · Rust/Tauri · React19 · Node/Vite · SQL · Vitest','t-txt');
+    line('<span class="t-pho">research</span> Caido · ProjectDiscovery suite · recon pipelines · OWASP classes','t-txt');
+    line('<span class="t-pho">ai-sec</span>  prompt injection · agent misuse · LLM app testing','t-txt');
+    line('<span class="t-pho">systems</span> offline-first architecture · local-first data integrity · Windows packaging','t-txt');
+  },
+  platforms: () => {
+    line('<span class="t-pho">registered researcher — boogie_ty</span>','t-txt');
+    line('  bugcrowd · hackerone · intigriti · yeswehack · immunefi','t-mut');
+    line('<span class="t-dim">recon-first, scope-gated, passive before active. reports via platform.</span>','t-dim');
+  },
+  contact: () => {
+    line('email    <span class="t-blu">tyreseterry123@gmail.com</span>','t-txt');
+    line('github   <span class="t-blu">github.com/tyresecashy</span>','t-txt');
+    line('security reports → through the platforms (see: platforms)','t-dim');
+  },
+  scan: () => {
+    line('<span class="t-dim">simulated recon — demonstrating the workflow shape only</span>','t-txt');
+    line('$ subfinder -d target.tld -silent <span class="t-dim">… passive sources only</span>','t-mut');
+    line('  <span class="t-dim">17166 passive hosts → wildcard-DNS control test → cert fingerprint</span>','t-dim');
+    line('  <span class="t-dim">→ HTTP behavior diff vs control → 5 verified live services</span>','t-dim');
+    line('<span class="t-amb">method: passive first, published scope only, everything logged.</span>','t-txt');
+  },
+  clear: () => { term.innerHTML=''; boot(true); }
+};
+function runCmd(c){ line('<span class="t-pho">boogie_ty@research:~$</span> <span class="t-txt">'+esc(c)+'</span>','t-txt'); (CMD[c]||(()=>{line('command not found: '+esc(c)+' — try <span class="t-pho">help</span>','t-mut');}))(); line('&nbsp;'); }
+term.addEventListener('click',()=>termFocus());
+
+/* boot sequence */
+function boot(skip){ skip&&0; }
+let bootDone=false;
+const BOOT=[
+  ['<span class="t-dim">Last login: '+new Date().toDateString()+' on ttys001</span>','t-dim'],
+  ['<span class="t-pho">boogie_ty@research</span><span class="t-dim">:</span> <span class="t-dim">~ $</span> <span class="t-txt">./introduce --verified</span>','t-txt'],
+  ['<span class="t-blu">Tyrese Terry Denge</span> <span class="t-dim">(@boogie_ty)</span>','t-txt'],
+  ['software developer · independent security researcher · Nairobi','t-mut'],
+  ['<span class="t-dim">winnmatt-pos ......... 41,501 lines · Tauri2/Rust · shipping v1.2.x</span>','t-dim'],
+  ['<span class="t-dim">earth-os ............ platform + engine + governance monorepo</span>','t-dim'],
+  ['<span class="t-dim">python-thinking-ai .. cognitive engine + typed local API</span>','t-dim'],
+  ['<span class="t-dim">research ............ 5 platforms · recon-first · scope-gated</span>','t-dim'],
+  ['<span class="t-amb">type "help" for commands — this terminal is real, try it.</span>','t-txt'],
+];
+function typeBoot(i){
+  if(i>=BOOT.length){ bootDone=true; const c=document.createElement('span'); c.className='cursor'; term.appendChild(c); return; }
+  const [html,cls]=BOOT[i]; const d=line('',cls); let shown=0;
+  const plain=html;
+  const iv=setInterval(()=>{ shown+=3; d.innerHTML=plain.slice(0,shown); term.scrollTop=term.scrollHeight;
+    if(shown>=plain.length){ clearInterval(iv); setTimeout(()=>typeBoot(i+1), 120); } }, 12);
+}
+function termFocus(){ if(!bootDone){ return; } }
+typeBoot(0);
+window.runCmd=runCmd;
+</script>
 </body>
 </html>
