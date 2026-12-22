@@ -1,1 +1,531 @@
-https://mail.google.com/mail/u/1/?fs=1&to=business@elitepathsoftware.com&su=Application:+Remote+Junior+Web+Developer+%E2%80%94+Tyrese+Terry+Denge&tf=cm
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>boogie_ty — Tyrese Terry Denge · Software Developer &amp; Security Researcher</title>
+<meta name="description" content="Tyrese Terry Denge (@boogie_ty) — Kenyan software developer and independent security researcher. Builder of Winnmatt POS (41k+ lines, Tauri/Rust), recon pipelines, and AI-systems testing. Registered on Bugcrowd, HackerOne, Intigriti, YesWeHack, Immunefi.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0E11'/><text x='16' y='22' font-family='monospace' font-size='15' fill='%234ADE80' text-anchor='middle'>&gt;_</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0E11; --bg2:#0F1318; --panel:#11161C; --line:#1D2530; --line2:#2A3542;
+  --text:#E8ECF1; --muted:#9AA4B2; --dim:#8391A1;
+  --phos:#4ADE80; --amber:#F5B84B; --blue:#5BB8FF;
+  --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Bricolage Grotesque',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(74,222,128,.25)}
+a{color:inherit;text-decoration:none}
+
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;background:rgba(11,14,17,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--mono);font-size:.92rem;font-weight:700;color:var(--text)}
+.brand b{color:var(--phos);font-weight:700}
+nav{display:flex;gap:26px}
+nav a{font-family:var(--mono);font-size:.8rem;color:var(--muted);letter-spacing:.02em;transition:color .15s}
+nav a:hover{color:var(--phos)}
+@media(max-width:720px){nav{display:none}}
+
+/* ---------- 3d world: every section is a plane in depth ---------- */
+body{perspective:1150px;perspective-origin:50% 42%}
+section{padding:90px 24px;border-top:1px solid var(--line);position:relative;transform-style:preserve-3d;
+  opacity:0;transform:translateY(90px) translateZ(-420px) rotateX(10deg);
+  transition:opacity .8s ease, transform .9s cubic-bezier(.16,.84,.3,1)}
+section.in{opacity:1;transform:translateY(0) translateZ(0) rotateX(0)}
+section .wrap{transform-style:preserve-3d}
+h2{transform:translateZ(40px)}
+.lede{transform:translateZ(24px)}
+
+/* ---------- 3d globe ---------- */
+.globe-stage{position:fixed;inset:0;overflow:hidden;pointer-events:auto;touch-action:pan-y;z-index:0}
+.globe-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.globe-stage canvas:active{cursor:grabbing}
+.globe-hint{position:absolute;right:26px;bottom:22px;font-family:var(--mono);font-size:.8rem;color:var(--dim);opacity:.75;pointer-events:none}
+@media(max-width:720px){.globe-hint{display:none}}
+
+/* ---------- terminal hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 24px 40px;
+  background:
+    radial-gradient(900px 500px at 70% -10%, rgba(74,222,128,.06), transparent 60%),
+    radial-gradient(700px 500px at 0% 110%, rgba(91,184,255,.05), transparent 60%),
+    var(--bg)}
+.termwrap{max-width:960px;width:100%;margin:0 auto;position:relative;z-index:2}
+.term{background:var(--panel);border:2px solid var(--line2);border-radius:12px;overflow:hidden;position:relative;
+  box-shadow:0 10px 18px -8px rgba(0,0,0,.5)}
+.termbar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:#0C1014;border-bottom:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot.r{background:#FF5F57}.dot.y{background:#FEBC2E}.dot.g{background:#28C840}
+.termtitle{margin-left:10px;font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+.termscan{margin-left:auto;font-family:var(--mono);font-size:.8rem;color:var(--phos);opacity:.85}
+.termscan::before{content:"● ";animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.termbody{padding:18px 20px 22px;font-family:var(--mono);font-size:.86rem;line-height:1.7;min-height:380px;max-height:62vh;overflow-y:auto;cursor:text}
+.termbody .ln{white-space:pre-wrap;word-break:break-word}
+.t-dim{color:var(--dim)} .t-mut{color:var(--muted)} .t-pho{color:var(--phos)} .t-amb{color:var(--amber)} .t-blu{color:var(--blue)} .t-txt{color:var(--text)}
+.t-bold{font-weight:700}
+.cursor{display:inline-block;width:8px;height:1.05em;background:var(--phos);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hint{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hint span{font-family:var(--mono);font-size:.8rem;color:var(--dim);margin-right:2px}
+.chip{font-family:var(--mono);font-size:.8rem;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;transition:all .15s}
+.chip:hover{color:var(--phos);border-color:rgba(74,222,128,.4)}
+.scrollcue{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.8rem;color:var(--dim);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+.hero{position:relative}
+
+/* ---------- sections ---------- */
+section{padding:90px 24px;border-top:1px solid var(--line)}
+.wrap{max-width:960px;margin:0 auto}
+.klabel{font-family:var(--mono);font-size:.8rem;color:var(--phos);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.klabel::after{content:"";height:1px;flex:1;background:var(--line)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+.lede{color:var(--muted);max-width:640px;font-size:1rem;margin-bottom:36px}
+
+/* projects */
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin-bottom:18px;transition:border-color .2s, transform .2s}
+.proj:hover{border-color:var(--line2);transform:translateY(-2px)}
+.proj .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.proj h3{font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
+.proj .role{font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+.proj p{color:var(--muted);font-size:.92rem;margin:8px 0 14px;max-width:680px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.stat{font-family:var(--mono);font-size:.8rem;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:6px 11px}
+.stat b{color:var(--phos);font-weight:700}
+.linkrow{display:flex;gap:16px;flex-wrap:wrap}
+.linkrow a{font-family:var(--mono);font-size:.8rem;color:var(--blue);border-bottom:1px solid transparent}
+.linkrow a:hover{border-bottom-color:var(--blue)}
+.linkrow .soon{font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+
+/* ops */
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.ops{grid-template-columns:1fr}}
+.op{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.op h3{font-size:1.02rem;font-weight:600;margin-bottom:10px}
+.op p{color:var(--muted);font-size:.9rem}
+.op ul{margin:10px 0 0 16px;color:var(--muted);font-size:.9rem}
+.op li{margin-bottom:5px}
+.op .ptag{font-family:var(--mono);font-size:.8rem;color:var(--phos);letter-spacing:.08em;display:block;margin-bottom:8px}
+
+/* stack */
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tags .tag{font-family:var(--mono);font-size:.78rem;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:7px 12px;transition:all .15s}
+.tags .tag:hover{border-color:rgba(74,222,128,.35);color:var(--phos)}
+.taggroup{margin-bottom:22px}
+.taggroup h4{font-family:var(--mono);font-size:.72rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+
+/* contact */
+.contactrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
+.clink{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:all .2s}
+.clink:hover{border-color:rgba(74,222,128,.4);transform:translateY(-2px)}
+.clink .ico{font-family:var(--mono);color:var(--phos);font-size:.85rem}
+.clink .lbl{font-size:.85rem;color:var(--muted)}
+.clink .val{font-family:var(--mono);font-size:.85rem;color:var(--text)}
+
+/* project cards: 3d tilt */
+.proj{will-change:transform;transform-style:preserve-3d;transition:transform .18s ease, border-color .2s}
+.proj .head,.proj .stats,.proj .linkrow{transform:translateZ(24px)}
+/* cards float at their own depth and drift in as the section arrives */
+.proj{opacity:0;transform:translateY(40px) translateZ(-160px);transition:opacity .7s ease, transform .8s cubic-bezier(.16,.84,.3,1)}
+section.in .proj{opacity:1;transform:translateY(0) translateZ(0)}
+
+footer{border-top:1px solid var(--line);padding:26px 24px;font-family:var(--mono);font-size:.8rem;color:var(--dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top">boogie<b>_ty</b></a>
+  <nav>
+    <a href="#projects">projects</a>
+    <a href="#operations">operations</a>
+    <a href="#stack">stack</a>
+    <a href="#contact">contact</a>
+  </nav>
+</header>
+
+<!-- ================= TERMINAL HERO ================= -->
+<div class="hero" id="top">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Tyrese Terry Denge: software developer and independent security researcher</h1>
+  <div class="globe-stage" id="globeStage" aria-hidden="true">
+    <canvas id="globeCanvas"></canvas>
+    <div class="globe-hint">drag to rotate · it maps the real surface</div>
+  </div>
+  <div class="termwrap">
+    <div class="term">
+      <div class="termbar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="termtitle">boogie_ty@research:~</span>
+        <span class="termscan">ONLINE</span>
+      </div>
+      <div class="termbody" id="term" aria-live="polite"></div>
+    </div>
+    <div class="hint">
+      <span>try:</span>
+      <button class="chip" onclick="runCmd('whoami')">whoami</button>
+      <button class="chip" onclick="runCmd('projects')">projects</button>
+      <button class="chip" onclick="runCmd('winnmatt')">winnmatt</button>
+      <button class="chip" onclick="runCmd('skills')">skills</button>
+      <button class="chip" onclick="runCmd('contact')">contact</button>
+    </div>
+  </div>
+  <a class="scrollcue" href="#projects">↓ scroll for the evidence</a>
+</div>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="klabel">verified work</div>
+    <h2>Projects</h2>
+    <p class="lede">Everything below runs or has run on real machines. Numbers are counted from the source trees, not claimed.</p>
+
+    <div class="proj">
+      <div class="head">
+        <h3>Winnmatt POS</h3>
+        <span class="role">builder &amp; maintainer · offline-first desktop POS · v1.2.x shipping</span>
+      </div>
+      <p>A complete offline point-of-sale system for Windows: product catalogue, inventory, sales processing, receipts, staff accounts and full offline operation. The hardest problems were the quiet ones — durable local persistence, transaction integrity under power loss, inventory accuracy across concurrent sessions, and startup performance on low-end shop hardware.</p>
+      <div class="stats">
+        <span class="stat"><b>41,501</b> lines of code</span>
+        <span class="stat"><b>133</b> source files</span>
+        <span class="stat"><b>Tauri 2</b> · Rust backend</span>
+        <span class="stat"><b>React 19</b> + TypeScript</span>
+        <span class="stat"><b>Vitest</b> tested</span>
+        <span class="stat"><b>13+</b> versioned releases</span>
+      </div>
+      <div class="linkrow">
+        <a href="https://github.com/tyresecashy" target="_blank" rel="noopener">github →</a>
+        <span class="soon">case study in progress</span>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="head">
+        <h3>Earth OS</h3>
+        <span class="role">architect · monorepo · platform + engine + governance</span>
+      </div>
+      <p>A consolidated monorepo unifying the Earth OS family: a Next.js platform, a Vite + Express engine service, and a governance repository holding contracts, evidence, tests and tooling. The interesting part is treating project governance as a first-class engineering artifact.</p>
+      <div class="linkrow">
+        <a href="https://github.com/tyresecashy" target="_blank" rel="noopener">github →</a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="head">
+        <h3>Python Thinking AI</h3>
+        <span class="role">designer &amp; builder · cognitive workstation</span>
+      </div>
+      <p>An integrated workstation pairing a deterministic Python cognitive engine — tasks, symbolic reasoning, planning, persistent memory, controlled execution and independent verification — with a React frontend that talks to it exclusively over a typed local <span style="font-family:var(--mono);color:var(--blue)">/api/v1</span> HTTP API. The frontend never owns cognitive state.</p>
+      <div class="linkrow">
+        <a href="https://github.com/tyresecashy" target="_blank" rel="noopener">github →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OPERATIONS ================= -->
+<section id="operations">
+  <div class="wrap">
+    <div class="klabel">current practice</div>
+    <h2>Operations</h2>
+    <p class="lede">Two active practices: building systems, and breaking (authorized) ones.</p>
+    <div class="ops">
+      <div class="op">
+        <span class="ptag">// SECURITY RESEARCH</span>
+        <h3>Independent vulnerability research</h3>
+        <ul>
+          <li>Registered researcher on <b style="color:var(--text)">Bugcrowd, HackerOne, Intigriti, YesWeHack, Immunefi</b> — handle <span style="font-family:var(--mono)">boogie_ty</span></li>
+          <li>Recon-first pipeline: passive subdomain intelligence, DNS/certificate verification, live-host triage — all scope-gated to published program rules</li>
+          <li>Focus: API security, web logic and access control, and AI/LLM application security (prompt injection, agent misuse)</li>
+          <li>Methodology training across OWASP-mapped vuln classes, finding validation gates and evidence hygiene</li>
+        </ul>
+      </div>
+      <div class="op">
+        <span class="ptag">// ENGINEERING</span>
+        <h3>Head of Technology — Makutano Computers</h3>
+        <ul>
+          <li>Own technology systems and websites end to end</li>
+          <li>Ship offline-capable desktop tooling for real shop environments</li>
+          <li>Automation-first: scripting routine operations instead of repeating them</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section id="stack">
+  <div class="wrap">
+    <div class="klabel">tools of the trade</div>
+    <h2>Stack</h2>
+    <p class="lede">Used, not collected. Each line maps to something above that actually runs.</p>
+    <div class="taggroup">
+      <h3 style="font-family:var(--mono);font-size:.8rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;font-weight:500">Build</h3>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">JavaScript / TypeScript</span><span class="tag">Rust (Tauri)</span>
+        <span class="tag">React 19</span><span class="tag">Node / Vite</span><span class="tag">SQL / embedded DB</span>
+        <span class="tag">Git</span><span class="tag">Vitest / automated tests</span>
+      </div>
+    </div>
+    <div class="taggroup">
+      <h3 style="font-family:var(--mono);font-size:.8rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;font-weight:500">Research</h3>
+      <div class="tags">
+        <span class="tag">Caido proxy</span><span class="tag">ProjectDiscovery suite</span><span class="tag">subfinder</span>
+        <span class="tag">dnsx / httpx</span><span class="tag">crt.sh &amp; cert analysis</span><span class="tag">JS bundle analysis</span>
+        <span class="tag">OWASP Top 10 methodology</span><span class="tag">LLM prompt-injection testing</span>
+      </div>
+    </div>
+    <div class="taggroup">
+      <h3 style="font-family:var(--mono);font-size:.8rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;font-weight:500">Systems</h3>
+      <div class="tags">
+        <span class="tag">Windows internals &amp; packaging</span><span class="tag">Linux (active learning)</span>
+        <span class="tag">offline-first architecture</span><span class="tag">local-first data integrity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="klabel">open channel</div>
+    <h2>Contact</h2>
+    <p class="lede">Security reports through the platforms above. Everything else, direct.</p>
+    <div class="contactrow">
+      <a class="clink" href="mailto:tyreseterry123@gmail.com"><span class="ico">&gt;_</span><span><span class="lbl">email</span><br><span class="val">tyreseterry123@gmail.com</span></span></a>
+      <a class="clink" href="https://github.com/tyresecashy" target="_blank" rel="noopener"><span class="ico">&gt;_</span><span><span class="lbl">code</span><br><span class="val">github.com/tyresecashy</span></span></a>
+      <a class="clink" href="https://bugcrowd.com/h/boogie_ty" target="_blank" rel="noopener"><span class="ico">&gt;_</span><span><span class="lbl">research</span><br><span class="val">boogie_ty · 5 platforms</span></span></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span>© 2026 Tyrese Terry Denge</span>
+  <span>Nairobi, Kenya · UTC+3 · built by hand</span>
+</div></footer>
+
+<script>
+/* ---------------- interactive terminal ---------------- */
+const term = document.getElementById('term');
+const SCROLL_CUE = 'scroll ↓ for the evidence';
+function line(html, cls){ const d=document.createElement('div'); d.className='ln '+(cls||'t-mut'); d.innerHTML=html; term.appendChild(d); term.scrollTop=term.scrollHeight; return d; }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+const CMD = {
+  help: () => {
+    line('<span class="t-pho">available commands</span>','t-txt');
+    [['whoami','identity'],['projects','verified work'],['winnmatt','flagship deep-dive'],['skills','honest stack'],
+     ['platforms','where I research'],['contact','reach me'],['scan','recon demo (simulated)'],['clear','wipe']].forEach(([c,d])=>
+      line('  <span class="t-pho">'+c.padEnd(10)+'</span><span class="t-dim">'+d+'</span>','t-txt'));
+  },
+  whoami: () => {
+    line('Tyrese Terry Denge <span class="t-dim">(@boogie_ty)</span>','t-txt');
+    line('software developer + independent security researcher','t-mut');
+    line('Nairobi, Kenya · UTC+3 · building offline-first systems, testing authorized ones','t-dim');
+  },
+  projects: () => {
+    line('<span class="t-pho">verified projects</span>','t-txt');
+    line('  <span class="t-blu">winnmatt-pos</span>   offline POS · 41,501 lines · Tauri2/Rust + React19','t-txt');
+    line('  <span class="t-blu">earth-os</span>       monorepo · Next.js platform + Vite/Express engine','t-txt');
+    line('  <span class="t-blu">python-thinking-ai</span> deterministic cognitive engine + typed local API','t-txt');
+    line('<span class="t-dim">tip: type "winnmatt" for the deep-dive</span>','t-dim');
+  },
+  winnmatt: () => {
+    line('<span class="t-pho">winnmatt-pos</span> — offline Windows point-of-sale, shipping v1.2.x','t-txt');
+    line('  catalogue · inventory · sales · receipts · staff · full offline operation','t-mut');
+    line('  <span class="t-amb">hard problems:</span> durable local persistence, transaction integrity under','t-mut');
+    line('  power loss, inventory accuracy across sessions, startup performance','t-mut');
+    line('  stack: <span class="t-blu">Tauri 2 (Rust)</span> + <span class="t-blu">React 19</span> + TypeScript · Vitest tested','t-txt');
+    line('  <span class="t-dim">41,501 lines across 133 files · 13+ versioned releases (counted, not claimed)</span>','t-dim');
+  },
+  skills: () => {
+    line('<span class="t-pho">build</span>   Python · TS/JS · Rust/Tauri · React19 · Node/Vite · SQL · Vitest','t-txt');
+    line('<span class="t-pho">research</span> Caido · ProjectDiscovery suite · recon pipelines · OWASP classes','t-txt');
+    line('<span class="t-pho">ai-sec</span>  prompt injection · agent misuse · LLM app testing','t-txt');
+    line('<span class="t-pho">systems</span> offline-first architecture · local-first data integrity · Windows packaging','t-txt');
+  },
+  platforms: () => {
+    line('<span class="t-pho">registered researcher — boogie_ty</span>','t-txt');
+    line('  bugcrowd · hackerone · intigriti · yeswehack · immunefi','t-mut');
+    line('<span class="t-dim">recon-first, scope-gated, passive before active. reports via platform.</span>','t-dim');
+  },
+  contact: () => {
+    line('email    <span class="t-blu">tyreseterry123@gmail.com</span>','t-txt');
+    line('github   <span class="t-blu">github.com/tyresecashy</span>','t-txt');
+    line('security reports → through the platforms (see: platforms)','t-dim');
+  },
+  scan: () => {
+    line('<span class="t-dim">simulated recon — demonstrating the workflow shape only</span>','t-txt');
+    line('$ subfinder -d target.tld -silent <span class="t-dim">… passive sources only</span>','t-mut');
+    line('  <span class="t-dim">17166 passive hosts → wildcard-DNS control test → cert fingerprint</span>','t-dim');
+    line('  <span class="t-dim">→ HTTP behavior diff vs control → 5 verified live services</span>','t-dim');
+    line('<span class="t-amb">method: passive first, published scope only, everything logged.</span>','t-txt');
+  },
+  clear: () => { term.innerHTML=''; boot(true); }
+};
+function runCmd(c){ line('<span class="t-pho">boogie_ty@research:~$</span> <span class="t-txt">'+esc(c)+'</span>','t-txt'); (CMD[c]||(()=>{line('command not found: '+esc(c)+' — try <span class="t-pho">help</span>','t-mut');}))(); line('&nbsp;'); }
+term.addEventListener('click',()=>termFocus());
+
+/* boot sequence */
+function boot(skip){ skip&&0; }
+let bootDone=false;
+const BOOT=[
+  ['<span class="t-dim">Last login: '+new Date().toDateString()+' on ttys001</span>','t-dim'],
+  ['<span class="t-pho">boogie_ty@research</span><span class="t-dim">:</span> <span class="t-dim">~ $</span> <span class="t-txt">./introduce --verified</span>','t-txt'],
+  ['<span class="t-blu">Tyrese Terry Denge</span> <span class="t-dim">(@boogie_ty)</span>','t-txt'],
+  ['software developer · independent security researcher · Nairobi','t-mut'],
+  ['<span class="t-dim">winnmatt-pos ......... 41,501 lines · Tauri2/Rust · shipping v1.2.x</span>','t-dim'],
+  ['<span class="t-dim">earth-os ............ platform + engine + governance monorepo</span>','t-dim'],
+  ['<span class="t-dim">python-thinking-ai .. cognitive engine + typed local API</span>','t-dim'],
+  ['<span class="t-dim">research ............ 5 platforms · recon-first · scope-gated</span>','t-dim'],
+  ['<span class="t-amb">type "help" for commands — this terminal is real, try it.</span>','t-txt'],
+];
+function typeBoot(i){
+  if(i>=BOOT.length){ bootDone=true; const c=document.createElement('span'); c.className='cursor'; term.appendChild(c); return; }
+  const [html,cls]=BOOT[i]; const d=line('',cls); let shown=0;
+  const plain=html;
+  const iv=setInterval(()=>{ shown+=3; d.innerHTML=plain.slice(0,shown); term.scrollTop=term.scrollHeight;
+    if(shown>=plain.length){ clearInterval(iv); setTimeout(()=>typeBoot(i+1), 120); } }, 12);
+}
+function termFocus(){ if(!bootDone){ return; } }
+typeBoot(0);
+/* ---------------- 3D attack-surface globe (dependency-free) ---------------- */
+function initGlobe(){
+  const stage = document.getElementById('globeStage');
+  const canvas = document.getElementById('globeCanvas');
+  if (!stage || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = () => stage.clientWidth, H = () => stage.clientHeight;
+  let dpr = Math.min(devicePixelRatio || 1, 2);
+
+  function resize(){ dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = W()*dpr; canvas.height = H()*dpr; }
+  resize(); window.addEventListener('resize', resize);
+
+  // real nodes (lat, lon): projects (green) + research platforms (blue)
+  const NODES = [
+    { name:'winnmatt-pos', lat:-1.3, lon:36.8, c:'#4ADE80', big:true },
+    { name:'earth-os',     lat: 0.5, lon:30,   c:'#4ADE80' },
+    { name:'thinking-ai',  lat: 3,   lon:25,   c:'#4ADE80' },
+    { name:'bugcrowd',     lat: 32.7, lon:-117.2, c:'#5BB8FF' },
+    { name:'hackerone',    lat: 37.77, lon:-122.4, c:'#5BB8FF' },
+    { name:'intigriti',    lat: 51.05, lon:3.72,  c:'#5BB8FF' },
+    { name:'yeswehack',    lat: 49.03, lon:2.06,  c:'#5BB8FF' },
+    { name:'immunefi',     lat: 25.2,  lon:55.3,  c:'#5BB8FF' },
+  ];
+  function toXYZ(lat, lon, r){
+    const la = lat*Math.PI/180, lo = lon*Math.PI/180;
+    return [ r*Math.cos(la)*Math.sin(lo), r*Math.sin(la), r*Math.cos(la)*Math.cos(lo) ];
+  }
+  // wireframe dots (fibonacci sphere)
+  const dots = [];
+  const N = 340, GA = Math.PI*(3-Math.sqrt(5));
+  for (let i=0;i<N;i++){ const y = 1-(i/(N-1))*2, rad = Math.sqrt(1-y*y), th = GA*i; dots.push([Math.cos(th)*rad, y, Math.sin(th)*rad]); }
+  const R = 2.6;
+  const nodesXYZ = NODES.map(n => toXYZ(n.lat, n.lon, R));
+  const home = nodesXYZ[0];
+
+  let rotY = 0.4, rotX = -0.18, velY = 0, dragging = false, lastX = 0, lastY = 0, autoR = 0.0016;
+  stage.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX-lastX, dy = e.clientY-lastY; lastX = e.clientX; lastY = e.clientY;
+    velY = dx*0.0035; rotY += velY; rotX += dy*0.002;
+    rotX = Math.max(-1, Math.min(1, rotX));
+  });
+  window.addEventListener('pointerup', () => dragging = false);
+  stage.addEventListener('dblclick', () => { velY = 0; });
+
+  function project(p, ry, rx, cx, cy, scale){
+    // rotate Y then X, perspective
+    let [x,y,z] = p;
+    let cs = Math.cos(ry), sn = Math.sin(ry);
+    let x1 = x*cs + z*sn, z1 = -x*sn + z*cs;
+    let cs2 = Math.cos(rx), sn2 = Math.sin(rx);
+    let y2 = y*cs2 - z1*sn2, z2 = y*sn2 + z1*cs2;
+    const persp = 6.5/(6.5 - z2*0.55);
+    return [cx + x1*scale*persp, cy - y2*scale*persp, z2, persp];
+  }
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(){
+    requestAnimationFrame(frame);
+    if (!dragging) { rotY += autoR + velY; velY *= 0.95; }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W(),H());
+    const cx = W() > 1100 ? W()*0.79 : W()/2;
+    const cy = H()*(W() > 1100 ? 0.52 : 0.42);
+    const scale = Math.min(W(),H())*(W() > 1100 ? 0.13 : 0.2);
+    // back-hemisphere dots
+    for (const d of dots){
+      const [sx, sy, z, pe] = project([d[0]*R, d[1]*R, d[2]*R], rotY, rotX, cx, cy, scale);
+      if (z > 0) continue; // back side
+      const a = 0.10 + 0.1*pe;
+      ctx.fillStyle = 'rgba(74,222,128,' + a.toFixed(3) + ')';
+      ctx.fillRect(sx-0.8, sy-0.8, 1.6, 1.6);
+    }
+    // equator ring
+    ctx.beginPath();
+    for (let i=0;i<=90;i++){ const a=i/90*Math.PI*2; const [sx,sy,z] = project([Math.cos(a)*R,0,Math.sin(a)*R], rotY, rotX, cx, cy, scale); if (z>0) { ctx.moveTo(sx,sy); continue; } if (i===0) ctx.moveTo(sx,sy); else ctx.lineTo(sx,sy); }
+    ctx.strokeStyle = 'rgba(74,222,128,0.07)'; ctx.lineWidth = 1; ctx.stroke();
+    // arcs home -> platforms (draw front segments only)
+    ctx.lineWidth = 1;
+    for (let n=3;n<nodesXYZ.length;n++){
+      const to = nodesXYZ[n], from = home;
+      const mx = (from[0]+to[0])/2, my = (from[1]+to[1])/2, mz = (from[2]+to[2])/2;
+      const ml = Math.hypot(mx,my,mz), lift = R + Math.hypot(from[0]-to[0],from[1]-to[1],from[2]-to[2])*0.1;
+      const mid = [mx/ml*lift, my/ml*lift, mz/ml*lift];
+      ctx.beginPath();
+      let started = false;
+      for (let i=0;i<=30;i++){ const t=i/30, it=1-t;
+        const p = [it*it*from[0]+2*it*t*mid[0]+t*t*to[0], it*it*from[1]+2*it*t*mid[1]+t*t*to[1], it*it*from[2]+2*it*t*mid[2]+t*t*to[2]];
+        const [sx,sy,z] = project(p, rotY, rotX, cx, cy, scale);
+        if (z>0) { started=false; continue; }
+        if (!started) { ctx.moveTo(sx,sy); started=true; } else ctx.lineTo(sx,sy);
+      }
+      ctx.strokeStyle = 'rgba(74,222,128,0.16)'; ctx.stroke();
+    }
+    // nodes
+    NODES.forEach((n, i) => {
+      const [sx, sy, z, pe] = project(nodesXYZ[i], rotY, rotX, cx, cy, scale);
+      if (z > 0) return;
+      const size = (n.big ? 4.5 : 3) * pe;
+      const pulse = 0.55 + 0.45*Math.sin(performance.now()/600 + i*1.7);
+      ctx.beginPath(); ctx.arc(sx, sy, size, 0, Math.PI*2);
+      ctx.fillStyle = n.c; ctx.globalAlpha = 0.35 + 0.6*pulse*pe; ctx.fill(); ctx.globalAlpha = 1;
+      if (n.big && z < -0.5){
+        ctx.font = '11px JetBrains Mono, monospace'; ctx.fillStyle = 'rgba(232,236,241,0.85)';
+        ctx.fillText(n.name, sx + 9, sy + 3);
+      }
+    });
+  }
+  if (!reduced) frame(); else { rotY = 0.4; frame(); setTimeout(()=>{}, 0); }
+}
+window.addEventListener('DOMContentLoaded', initGlobe);
+
+/* project card 3d tilt */
+document.querySelectorAll('.proj').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+    card.style.transform = `perspective(900px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*5).toFixed(2)}deg) translateY(-2px)`;
+  });
+  card.addEventListener('mouseleave', () => card.style.transform = '');
+});
+
+/* camera: sections fly in from depth as you approach */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.12 });
+document.querySelectorAll('section').forEach(s => io.observe(s));
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('section, .proj').forEach(el => { el.style.transition = 'none'; el.classList.add('in'); });
+}
+
+window.runCmd=runCmd;
+</script>
+</body>
+</html>
