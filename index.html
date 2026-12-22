@@ -282,7 +282,13 @@ function T(x,y,z){ const m=m4(); m[3]=x; m[7]=y; m[11]=z; return m; }
 function Rx(a){ const m=m4(), c=Math.cos(a), s=Math.sin(a); m[5]=c; m[6]=s; m[9]=-s; m[10]=c; return m; }
 function Ry(a){ const m=m4(), c=Math.cos(a), s=Math.sin(a); m[0]=c; m[2]=-s; m[8]=s; m[10]=c; return m; }
 function S(s){ const m=m4(); m[0]=s; m[5]=s; m[10]=s; return m; }
-function cssM(M){ return 'matrix3d(' + M.map(v => (Math.abs(v)<1e-9?0:v)).join(',') + ')'; }
+function cssM(M){
+  // row-major internal -> CSS matrix3d (column-major)
+  const o = new Array(16);
+  for (let r=0;r<4;r++) for (let c=0;c<4;c++) o[c*4+r] = M[r*4+c];
+  return 'matrix3d(' + o.map(v => (Math.abs(v)<1e-9?0:+v.toFixed(6))).join(',') + ')';
+}
+const PERSP = m4(); PERSP[10] = -1/F; PERSP[11] = 1;  // w' = 1 - z/F
 /* perspective+point: project world (wx,wy) at depth dist -> screen px */
 function projXY(wx, wy, dist, cx, cy){
   const pe = F / Math.max(dist, 1);
@@ -550,6 +556,7 @@ function frame(){
     const wy = (p.id === 'p-hero') ? swayX*44 : 0;
     let M = T(cx, cy, 0);
     M = mul(M, Rx(swayX*0.5)); M = mul(M, Ry(swayY*0.7 + p.tilt*Math.max(0,1-pe)));
+    M = mul(M, PERSP);
     M = mul(M, T(0,0,F-dist));
     M = mul(M, T(wx - p.w/2, wy - p.h/2, 0));
     p.el.style.transform = cssM(M);
