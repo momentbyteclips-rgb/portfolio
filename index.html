@@ -32,6 +32,13 @@ nav a{font-family:var(--mono);font-size:.8rem;color:var(--muted);letter-spacing:
 nav a:hover{color:var(--phos)}
 @media(max-width:720px){nav{display:none}}
 
+/* ---------- 3d globe ---------- */
+.globe-stage{position:absolute;inset:0;overflow:hidden;pointer-events:auto;touch-action:pan-y}
+.globe-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.globe-stage canvas:active{cursor:grabbing}
+.globe-hint{position:absolute;right:26px;bottom:22px;font-family:var(--mono);font-size:.8rem;color:var(--dim);opacity:.75;pointer-events:none}
+@media(max-width:720px){.globe-hint{display:none}}
+
 /* ---------- terminal hero ---------- */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 24px 40px;
   background:
@@ -110,9 +117,14 @@ h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;letter-spacing:-.02em;marg
 .clink .lbl{font-size:.85rem;color:var(--muted)}
 .clink .val{font-family:var(--mono);font-size:.85rem;color:var(--text)}
 
+/* project cards: 3d tilt */
+.proj{will-change:transform;transform-style:preserve-3d;transition:transform .18s ease, border-color .2s}
+.proj .head,.proj .stats,.proj .linkrow{transform:translateZ(24px)}
+
 footer{border-top:1px solid var(--line);padding:26px 24px;font-family:var(--mono);font-size:.8rem;color:var(--dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js" defer></script>
 </head>
 <body>
 
@@ -129,6 +141,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;w
 <!-- ================= TERMINAL HERO ================= -->
 <div class="hero" id="top">
   <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Tyrese Terry Denge: software developer and independent security researcher</h1>
+  <div class="globe-stage" id="globeStage" aria-hidden="true">
+    <canvas id="globeCanvas"></canvas>
+    <div class="globe-hint">drag to rotate · it maps the real surface</div>
+  </div>
   <div class="termwrap">
     <div class="term">
       <div class="termbar">
@@ -367,6 +383,126 @@ function typeBoot(i){
 }
 function termFocus(){ if(!bootDone){ return; } }
 typeBoot(0);
+/* ---------------- 3D attack-surface globe ---------------- */
+function initGlobe(){
+  if (typeof THREE === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const stage = document.getElementById('globeStage');
+  const canvas = document.getElementById('globeCanvas');
+  const W = () => stage.clientWidth, H = () => stage.clientHeight;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, W()/H(), .1, 100);
+  camera.position.z = 7.2;
+
+  const globe = new THREE.Group();
+  scene.add(globe);
+
+  // wireframe sphere
+  const wire = new THREE.LineSegments(
+    new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.6, 2)),
+    new THREE.LineBasicMaterial({ color: 0x1E2B24, transparent: true, opacity: .55 })
+  );
+  globe.add(wire);
+
+  // graticule ring (equator)
+  const ring = new THREE.LineLoop(
+    new THREE.BufferGeometry().setFromPoints(
+      Array.from({length: 128}, (_, i) => {
+        const a = i/128 * Math.PI*2;
+        return new THREE.Vector3(Math.cos(a)*2.62, 0, Math.sin(a)*2.62);
+      })
+    ),
+    new THREE.LineBasicMaterial({ color: 0x24352B, transparent: true, opacity: .5 })
+  );
+  ring.rotation.x = 0.42; globe.add(ring);
+
+  // real nodes: projects + platforms
+  const NODES = [
+    { name:'winnmatt-pos', lat: -1.3, lon: 36.8,  c: 0x4ADE80 },  // Nairobi: home base
+    { name:'earth-os',     lat:  0.5, lon: 30,    c: 0x4ADE80 },
+    { name:'thinking-ai',  lat:  3,   lon: 25,    c: 0x4ADE80 },
+    { name:'bugcrowd',     lat:  32.7, lon: -117.2, c: 0x5BB8FF }, // san diego
+    { name:'hackerone',    lat:  37.77, lon: -122.4, c: 0x5BB8FF }, // sf
+    { name:'intigriti',    lat:  51.05, lon: 3.72,  c: 0x5BB8FF },  // gent
+    { name:'yeswehack',    lat:  49.03, lon: 2.06,  c: 0x5BB8FF },  // paris area
+    { name:'immunefi',     lat:  25.2, lon: 55.3,  c: 0x5BB8FF },  // dubai
+  ];
+  const nodeGeo = new THREE.SphereGeometry(0.055, 12, 12);
+  const labels = [];
+  const home = new THREE.Vector3();
+  NODES.forEach(n => {
+    const latR = n.lat * Math.PI/180, lonR = n.lon * Math.PI/180;
+    const r = 2.62;
+    const v = new THREE.Vector3(
+      r * Math.cos(latR) * Math.sin(lonR),
+      r * Math.sin(latR),
+      r * Math.cos(latR) * Math.cos(lonR)
+    );
+    const m = new THREE.Mesh(nodeGeo, new THREE.MeshBasicMaterial({ color: n.c }));
+    m.position.copy(v); globe.add(m);
+    if (n.name === 'winnmatt-pos') home.copy(v);
+    // small pulse ring for each node
+    const pulse = new THREE.Mesh(
+      new THREE.RingGeometry(0.07, 0.085, 24),
+      new THREE.MeshBasicMaterial({ color: n.c, transparent: true, opacity: .5, side: THREE.DoubleSide })
+    );
+    pulse.position.copy(v.clone().multiplyScalar(1.003));
+    pulse.lookAt(0,0,0); globe.add(pulse);
+  });
+
+  // arcs: home -> each platform (research connections)
+  NODES.slice(3).forEach(n => {
+    const latR = n.lat * Math.PI/180, lonR = n.lon * Math.PI/180, r = 2.62;
+    const to = new THREE.Vector3(r*Math.cos(latR)*Math.sin(lonR), r*Math.sin(latR), r*Math.cos(latR)*Math.cos(lonR));
+    const from = home.clone();
+    const mid = from.clone().add(to).multiplyScalar(.5).normalize().multiplyScalar(2.62 + from.distanceTo(to)*.35);
+    const curve = new THREE.QuadraticBezierCurve3(from, mid, to);
+    const pts = curve.getPoints(40);
+    const g = new THREE.BufferGeometry().setFromPoints(pts);
+    const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x4ADE80, transparent: true, opacity: .22 }));
+    globe.add(line);
+  });
+
+  // interaction: drag rotate with inertia + gentle auto-rotate
+  let targetRotY = 0.35, targetRotX = -0.12, velY = 0, dragging = false, lastX = 0, lastY = 0;
+  stage.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY;
+    velY = dx * 0.004; targetRotY += velY; targetRotX += dy * 0.002;
+    targetRotX = Math.max(-0.9, Math.min(0.9, targetRotX));
+  });
+  window.addEventListener('pointerup', () => dragging = false);
+
+  const clock = new THREE.Clock();
+  function resize(){ renderer.setSize(W(), H()); camera.aspect = W()/H(); camera.updateProjectionMatrix(); }
+  resize(); window.addEventListener('resize', resize);
+
+  (function animate(){
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+    if (!dragging) { targetRotY += 0.0016 + velY*0.94; velY *= 0.94; }
+    globe.rotation.y += (targetRotY - globe.rotation.y) * 0.08;
+    globe.rotation.x += (targetRotX - globe.rotation.x) * 0.08;
+    // node breathing
+    globe.children.forEach((c, i) => { if (c.type === 'Mesh' && c.geometry.type === 'RingGeometry') { const s = 1 + Math.sin(t*2 + i)*0.18; c.scale.set(s, s, 1); c.material.opacity = 0.25 + 0.3*Math.abs(Math.sin(t*2 + i)); } });
+    renderer.render(scene, camera);
+  })();
+}
+window.addEventListener('DOMContentLoaded', initGlobe);
+
+/* project card 3d tilt */
+document.querySelectorAll('.proj').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+    card.style.transform = `perspective(900px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*5).toFixed(2)}deg) translateY(-2px)`;
+  });
+  card.addEventListener('mouseleave', () => card.style.transform = '');
+});
+
 window.runCmd=runCmd;
 </script>
 </body>
