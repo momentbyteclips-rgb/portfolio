@@ -545,7 +545,7 @@ function frame(){
     const dist = camZ - p.wz;
     if (dist <= 0 || dist > 3600){ p.el.style.visibility = 'hidden'; continue; }
     const pe = F/dist;
-    const fog = Math.max(0, Math.min(1, (pe - 0.22)/0.5));
+    const fog = Math.max(0, Math.min(1, (pe - 0.55)/0.45));
     const blur = reduced ? 0 : Math.min(3, Math.abs(dist - F)/1400);
     const sw = p.el.style;
     sw.visibility = 'visible';
