@@ -447,7 +447,7 @@ function initGlobe(){
     ctx.clearRect(0,0,W(),H());
     const cx = W() > 1100 ? W()*0.79 : W()/2;
     const cy = H()*(W() > 1100 ? 0.52 : 0.42);
-    const scale = Math.min(W(),H())*(W() > 1100 ? 0.31 : 0.2);
+    const scale = Math.min(W(),H())*(W() > 1100 ? 0.13 : 0.2);
     // back-hemisphere dots
     for (const d of dots){
       const [sx, sy, z, pe] = project([d[0]*R, d[1]*R, d[2]*R], rotY, rotX, cx, cy, scale);
