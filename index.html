@@ -435,7 +435,7 @@ function initGlobe(){
     let x1 = x*cs + z*sn, z1 = -x*sn + z*cs;
     let cs2 = Math.cos(rx), sn2 = Math.sin(rx);
     let y2 = y*cs2 - z1*sn2, z2 = y*sn2 + z1*cs2;
-    const persp = 6.5/(6.5 - z2);
+    const persp = 6.5/(6.5 - z2*0.55);
     return [cx + x1*scale*persp, cy - y2*scale*persp, z2, persp];
   }
 
